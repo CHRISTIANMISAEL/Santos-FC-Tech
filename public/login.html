@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Santos FC</title>
+ <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">SANTOS FC</div>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="historia.html">História</a>
+            <a href="torcida.html">Torcida</a>
+            <a href="seja-socio.html">Seja Sócio</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+<link rel="stylesheet" href="download.png">
+       
+
+        <div class="caixa-login">
+
+            <h1>Faça seu login!</h1>
+
+            <form>
+                <label for="ipt_email">Email:</label>
+                <input type="text" id="ipt_email" placeholder="Digite seu e-mail">
+
+                <label for="ipt_senha">Senha:</label>
+                <input type="password" id="ipt_senha" placeholder="Digite sua senha">
+
+                <button type="button" onclick="logar()">Login</button>
+            </form>
+
+            <div id="div_msg"></div>
+            <div id="div_msgCerto"></div>
+
+          <p>
+    Não tem uma conta?
+    <a href="cadastro.html">Cadastre-se</a>
+</p>   
+
+        </div>
+
+    </main>
+
+    <script>
+        // Define a quantidade inicial de tentativas de login
+        let tentativas = 3;
+
+        function logar() {
+
+            // Captura o e-mail e a senha digitados pelo usuário
+            let email = ipt_email.value;
+            let senha = ipt_senha.value;
+
+            // Bloqueio por tentativas (mantido do seu código original)
+            if (tentativas < 1) {
+                div_msg.innerHTML = "Bloqueado temporariamente por excesso de tentativas";
+                div_msgCerto.innerHTML = "";
+                return;
+            }
+
+            // Pergunta para a API se o e-mail e a senha existem no banco (rota POST /usuarios/autenticar)
+            fetch("/usuarios/autenticar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    emailServer: email,
+                    senhaServer: senha
+                })
+            })
+            .then(function (resposta) {
+                if (resposta.ok) {
+                    resposta.json().then(function (json) {
+                        // Guarda os dados do usuário logado para usar nas outras páginas
+                        sessionStorage.EMAIL_USUARIO = json.email;
+                        sessionStorage.NOME_USUARIO = json.nome;
+                        sessionStorage.ID_USUARIO = json.id;
+
+                        div_msg.innerHTML = "";
+                        div_msgCerto.innerHTML = "Entrou";
+                        setTimeout(function () { window.location.href = "index.html"; }, 1000);
+                    });
+                } else {
+                    tentativas--;
+                    div_msgCerto.innerHTML = "";
+                    if (tentativas > 0) {
+                        div_msg.innerHTML = `Login incorreto, tente novamente (Restam ${tentativas} tentativas)`;
+                    } else {
+                        div_msg.innerHTML = "Bloqueado temporariamente por excesso de tentativas";
+                    }
+                }
+            })
+            .catch(function () {
+                div_msg.innerHTML = "Erro de conexão com o servidor.";
+            });
+        }
+    </script>
+
+</body>
+</html>

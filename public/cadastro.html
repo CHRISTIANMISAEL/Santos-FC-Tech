@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Santos FC</title>
+
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">SANTOS FC</a>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="historia.html">História</a>
+            <a href="torcida.html">Torcida</a>
+            <a href="seja-socio.html">Seja Sócio</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="caixa-cadastro">
+
+            <h1>Faça seu cadastro!</h1>
+
+            <form>
+
+                <label for="ipt_nome">Nome:</label>
+                <input type="text" id="ipt_nome" placeholder="Digite seu nome">
+                <div id="div_nomeInvalido"></div>
+
+                <label for="ipt_email">E-mail:</label>
+                <input type="text" id="ipt_email" placeholder="Digite seu e-mail">
+                <div id="div_emailInvalido"></div>
+
+                <label for="ipt_senha">Senha:</label>
+                <input type="password" id="ipt_senha" placeholder="Crie uma senha">
+
+                <div id="div_forte"></div>
+                <div id="div_fraca"></div>
+
+                <label for="ipt_confirmarSenha">Confirme sua senha:</label>
+                <input type="password" id="ipt_confirmarSenha" placeholder="Digite a senha novamente">
+
+                <label for="sel_torcida">Com qual torcida você mais se identifica?</label>
+
+<select id="sel_torcida">
+    <option value="">Escolha sua torcida</option>
+    <option value="Torcida Jovem">Torcida Jovem</option>
+    <option value="Sangue Jovem">Sangue Jovem</option>
+    <option value="Força Jovem">Força Jovem</option>
+</select>
+
+                <div id="div_msg"></div>
+                <div id="div_senhaDif"></div>
+
+                <button type="button" onclick="cadastrar()">Cadastrar</button>
+
+            </form>
+
+            <p class="login">
+                Já possui uma conta?
+                <a href="login.html">Faça login</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        function cadastrar() {
+
+            let nome = ipt_nome.value.trim();
+            let email = ipt_email.value.trim();
+            let senha = ipt_senha.value.trim();
+            let confirmarSenha = ipt_confirmarSenha.value.trim();
+
+            let nomeInvalido = true;
+            let emailInvalido = true;
+            let senhaInvalida = true;
+            let cfmSenhaInvalido = true;
+
+            let temMaius = false;
+            let temMinus = false;
+            let temNum = false;
+            let temSimb = false;
+
+            let numerosPermitidos = "0123456789";
+            let simbolos = "!@#$%&*_-./";
+
+            let contarCaractere = 0;
+
+            // VALIDAÇÃO DO NOME
+
+            let nomeSoLetras = true;
+            let contarNome = 0;
+
+            while (contarNome < nome.length) {
+
+                let c = nome[contarNome];
+
+                if (c !== " " && c.toLowerCase() === c.toUpperCase()) {
+                    nomeSoLetras = false;
+                }
+
+                contarNome++;
+            }
+
+            if (nome.length >= 3 && nome.length <= 45 && nomeSoLetras) {
+                nomeInvalido = false;
+                div_nomeInvalido.innerHTML = "";
+            } else {
+                div_nomeInvalido.innerHTML = "Digite um nome válido.";
+            }
+
+            // VALIDAÇÃO DO EMAIL
+
+            if (!email.includes(" ") && email.split("@").length == 2 && (
+                email.endsWith("@gmail.com") ||
+                email.endsWith("@hotmail.com") ||
+                email.endsWith("@outlook.com") ||
+                email.endsWith("@sptech.school")
+            )) {
+
+                emailInvalido = false;
+                div_emailInvalido.innerHTML = "";
+
+            } else {
+                div_emailInvalido.innerHTML = "Digite um e-mail válido.";
+            }
+
+            // VALIDAÇÃO DA SENHA
+
+            while (contarCaractere < senha.length) {
+
+                let caractere = senha[contarCaractere];
+
+                if (caractere >= "A" && caractere <= "Z") temMaius = true;
+                if (caractere >= "a" && caractere <= "z") temMinus = true;
+                if (numerosPermitidos.includes(caractere)) temNum = true;
+                if (simbolos.includes(caractere)) temSimb = true;
+
+                contarCaractere++;
+            }
+
+            if (temMaius && temMinus && temNum && temSimb &&
+                senha.length >= 8 && senha.length <= 45) {
+
+                div_forte.innerHTML = "Senha forte";
+                div_fraca.innerHTML = "";
+                senhaInvalida = false;
+
+            } else {
+
+                div_fraca.innerHTML = "Senha fraca";
+                div_forte.innerHTML = "";
+            }
+
+            // CONFIRMAÇÃO DA SENHA
+
+            if (confirmarSenha === senha && senha !== "") {
+
+                cfmSenhaInvalido = false;
+                div_senhaDif.innerHTML = "";
+
+            } else {
+                div_senhaDif.innerHTML = "As senhas são diferentes.";
+            }
+
+            // RESULTADO DO CADASTRO
+
+            if (nomeInvalido || emailInvalido || senhaInvalida || cfmSenhaInvalido) {
+
+                div_msg.style.color = "red";
+                div_msg.innerHTML = "Preencha os dados corretamente.";
+
+            } else {
+
+                // Dados válidos: envia para a API (rota POST /usuarios/cadastrar)
+                fetch("/usuarios/cadastrar", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        // os nomes à esquerda precisam ser iguais aos que o usuarioController lê em req.body
+                        nomeServer: nome,
+                        emailServer: email,
+                        senhaServer: senha
+                    })
+                })
+                .then(function (resposta) {
+                    if (resposta.ok) {
+                        div_msg.style.color = "green";
+                        div_msg.innerHTML = "Cadastro realizado com sucesso! Redirecionando para o login...";
+                        setTimeout(function () { window.location.href = "login.html"; }, 1500);
+                    } else {
+                        div_msg.style.color = "red";
+                        div_msg.innerHTML = "Não foi possível cadastrar. Tente outro e-mail.";
+                    }
+                })
+                .catch(function () {
+                    div_msg.style.color = "red";
+                    div_msg.innerHTML = "Erro de conexão com o servidor.";
+                });
+            }
+        }
+
+    </script>
+
+</body>
+</html>
