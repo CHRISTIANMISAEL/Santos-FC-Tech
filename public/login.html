@@ -15,7 +15,6 @@
             <a href="index.html">Início</a>
             <a href="historia.html">História</a>
             <a href="torcida.html">Torcida</a>
-            <a href="seja-socio.html">Seja Sócio</a>
             <a href="login.html">Login</a>
         </nav>
     </header>
@@ -60,7 +59,7 @@
             let email = ipt_email.value;
             let senha = ipt_senha.value;
 
-            // Bloqueio por tentativas (mantido do seu código original)
+            // Bloqueio por tentativas
             if (tentativas < 1) {
                 div_msg.innerHTML = "Bloqueado temporariamente por excesso de tentativas";
                 div_msgCerto.innerHTML = "";
@@ -79,14 +78,17 @@
             .then(function (resposta) {
                 if (resposta.ok) {
                     resposta.json().then(function (json) {
-                        // Guarda os dados do usuário logado para usar nas outras páginas
+                        // Guarda os dados do usuário logado para usar na dashboard
                         sessionStorage.EMAIL_USUARIO = json.email;
                         sessionStorage.NOME_USUARIO = json.nome;
                         sessionStorage.ID_USUARIO = json.id;
+                        sessionStorage.TORCIDA_USUARIO = json.torcida;
 
                         div_msg.innerHTML = "";
                         div_msgCerto.innerHTML = "Entrou";
-                        setTimeout(function () { window.location.href = "index.html"; }, 1000);
+
+                        // Vai para a dashboard
+                        setTimeout(function () { window.location.href = "dashboard/dashboard.html"; }, 1000);
                     });
                 } else {
                     tentativas--;
