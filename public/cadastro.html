@@ -49,12 +49,13 @@
 
                 <label for="sel_torcida">Com qual torcida você mais se identifica?</label>
 
-<select id="sel_torcida">
-    <option value="">Escolha sua torcida</option>
-    <option value="Torcida Jovem">Torcida Jovem</option>
-    <option value="Sangue Jovem">Sangue Jovem</option>
-    <option value="Força Jovem">Força Jovem</option>
-</select>
+                <select id="sel_torcida">
+                    <option value="">Escolha sua torcida</option>
+                    <option value="Torcida Jovem">Torcida Jovem</option>
+                    <option value="Sangue Jovem">Sangue Jovem</option>
+                    <option value="Força Jovem">Força Jovem</option>
+                    <option value="Camisa 10">Camisa 10</option>
+                </select>
 
                 <div id="div_msg"></div>
                 <div id="div_senhaDif"></div>
@@ -80,7 +81,7 @@
             let email = ipt_email.value.trim();
             let senha = ipt_senha.value.trim();
             let confirmarSenha = ipt_confirmarSenha.value.trim();
-                        let torcida = sel_torcida.value;
+            let torcida = sel_torcida.value;
 
             let nomeInvalido = true;
             let emailInvalido = true;
@@ -176,7 +177,7 @@
 
             // RESULTADO DO CADASTRO
 
-                       if (nomeInvalido || emailInvalido || senhaInvalida || cfmSenhaInvalido || torcida == "") {
+            if (nomeInvalido || emailInvalido || senhaInvalida || cfmSenhaInvalido || torcida == "") {
 
                 div_msg.style.color = "red";
                 div_msg.innerHTML = "Preencha os dados corretamente.";

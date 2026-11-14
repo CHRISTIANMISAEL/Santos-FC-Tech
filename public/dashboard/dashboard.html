@@ -6,12 +6,17 @@
     <title>Dashboard | Santos FC</title>
 
     <script>
+        // Se ninguém fez login, volta para a tela de login
         if (sessionStorage.ID_USUARIO == undefined) {
             window.location.href = "../login.html";
         }
     </script>
 
+    <!-- Biblioteca que desenha o gráfico (precisa de internet) -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Plugin que escreve a porcentagem dentro das fatias (vem depois do chart.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,7 +27,7 @@
             color: white;
         }
 
-    
+        /* TOPO */
         header {
             display: flex;
             justify-content: space-between;
@@ -45,7 +50,7 @@
         h1 { font-size: 30px; margin-bottom: 8px; }
         .sub { color: #aaa; margin-bottom: 35px; }
 
-        
+        /* CARTÕES DE NÚMEROS */
         .cards { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 35px; }
         .card {
             flex: 1; min-width: 220px;
@@ -57,7 +62,7 @@
         .card p { color: #999; font-size: 14px; margin-bottom: 10px; }
         .card h2 { font-size: 30px; color: #c5a059; }
 
-        
+        /* GRÁFICO E TABELA */
         .caixa {
             background-color: #141414;
             border: 1px solid #2a2a2a;
@@ -91,7 +96,7 @@
         <h1 id="h1_nome"></h1>
         <p class="sub">Veja como está a torcida santista no nosso site.</p>
 
-        
+        <!-- 3 NÚMEROS PRINCIPAIS -->
         <div class="cards">
             <div class="card">
                 <p>Torcedores cadastrados</p>
@@ -107,7 +112,7 @@
             </div>
         </div>
 
-        
+        <!-- GRÁFICO DE PIZZA -->
         <div class="caixa">
             <h3>Torcedores por torcida</h3>
             <div class="area-grafico">
@@ -115,7 +120,7 @@
             </div>
         </div>
 
-    
+        <!-- TABELA -->
         <div class="caixa">
             <h3>Detalhes</h3>
             <table>
@@ -129,10 +134,10 @@
     </main>
 
     <script>
-        
-        var nomesTorcidas = ["Torcida Jovem", "Sangue Jovem", "Força Jovem"];
+        // As 4 torcidas (escritas igual ao banco de dados)
+        var nomesTorcidas = ["Torcida Jovem", "Sangue Jovem", "Força Jovem", "Camisa 10"];
 
-        
+        // Mostra o nome e a torcida de quem fez login (guardados no login.html)
         h1_nome.innerHTML = "Olá, " + sessionStorage.NOME_USUARIO + "!";
         kpi_minha.innerHTML = sessionStorage.TORCIDA_USUARIO;
 
@@ -141,15 +146,15 @@
             window.location.href = "../index.html";
         }
 
-    
+        // Pede para a API quantos torcedores tem em cada torcida
         fetch("/usuarios/torcidas")
             .then(function (resposta) {
                 return resposta.json();
             })
             .then(function (dados) {
 
-              
-                var totais = [0, 0, 0];
+                // Começa com 0 em cada torcida e preenche com o que veio do banco
+                var totais = [0, 0, 0, 0];
                 for (var i = 0; i < dados.length; i++) {
                     var posicao = nomesTorcidas.indexOf(dados[i].torcida);
                     if (posicao >= 0) {
@@ -157,6 +162,7 @@
                     }
                 }
 
+                // Soma o total e descobre a torcida com mais torcedores
                 var soma = 0;
                 var maior = 0;
                 for (var j = 0; j < totais.length; j++) {
@@ -169,7 +175,7 @@
                 kpi_total.innerHTML = soma;
                 kpi_popular.innerHTML = soma > 0 ? nomesTorcidas[maior] : "-";
 
-               
+                // Monta a tabela
                 var linhas = "";
                 for (var k = 0; k < nomesTorcidas.length; k++) {
                     var porcentagem = soma > 0 ? (totais[k] / soma * 100).toFixed(1) : "0.0";
@@ -177,15 +183,16 @@
                 }
                 tabela.innerHTML = linhas;
 
-              
+                // Desenha o gráfico de pizza
                 Chart.defaults.color = "#cccccc";
                 new Chart(grafico, {
+                    plugins: [ChartDataLabels],
                     type: "pie",
                     data: {
                         labels: nomesTorcidas,
                         datasets: [{
                             data: totais,
-                            backgroundColor: ["#c5a059", "#ffffff", "#7a7a7a"],
+                            backgroundColor: ["#c5a059", "#ffffff", "#7a7a7a", "#a33b3b"],
                             borderColor: "#141414",
                             borderWidth: 3
                         }]
@@ -193,7 +200,24 @@
                     options: {
                         maintainAspectRatio: false,
                         plugins: {
-                            legend: { position: "right", labels: { color: "#cccccc", font: { size: 14 } } }
+                            legend: { position: "right", labels: { color: "#cccccc", font: { size: 14 } } },
+
+                            // Desliga a caixinha que aparecia ao passar o mouse
+                            tooltip: { enabled: false },
+
+                            // Mostra a porcentagem dentro de cada fatia
+                            datalabels: {
+                                color: ["#000000", "#000000", "#ffffff", "#ffffff"],
+                                font: { size: 16, weight: "bold" },
+                                formatter: function (valor) {
+                                    // se a torcida não tem ninguém, não escreve nada
+                                    if (valor == 0) {
+                                        return "";
+                                    }
+                                    var porcentagemFatia = (valor / soma * 100).toFixed(1);
+                                    return porcentagemFatia + "%";
+                                }
+                            }
                         }
                     }
                 });
