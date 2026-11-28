@@ -99,3 +99,18 @@ h1 {
     font-size: 22px;
     text-align: center;
 }
+
+/* RODAPÉ */
+footer {
+    background-color: #141414;
+    border-top: 1px solid #333;
+    color: #cccccc;
+    font-size: 14px;
+     display: flex;
+    justify-content: space-between;
+     padding: 50px 5%;
+}
+
+footer h3 {
+    color: white;
+}

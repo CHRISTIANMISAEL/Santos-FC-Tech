@@ -6,19 +6,52 @@ body {
     color: white;
 }
 
-/* TOPO */
-header {
+/* CABEÇALHO - IGUAL AO DA PÁGINA HISTÓRIA */
+.topo {
+    min-height: 80px;
+    padding: 18px 4%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
-    background-color: black;
-    border-bottom: 1px solid #2a2a2a;
+    gap: 25px;
+    border-bottom: 1px solid #333;
 }
-.logo { font-size: 22px; font-weight: bold; }
-nav { display: flex; gap: 25px; align-items: center; }
-nav a { color: white; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 42px;
+    height: 48px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover,
+nav .ativo {
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+/* BOTÃO SAIR */
 .btn-sair {
     background: #c5a059; color: black; border: none;
     padding: 8px 18px; border-radius: 5px; font-weight: bold; cursor: pointer;
