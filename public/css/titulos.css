@@ -1,0 +1,125 @@
+
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+body {
+    background-color: black;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+}
+
+/* CABEÇALHO - IGUAL AO DA PÁGINA HISTÓRIA */
+.topo {
+    min-height: 80px;
+    padding: 18px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 42px;
+    height: 48px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover,
+nav .ativo {
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+/* TÍTULO DA PÁGINA */
+h1 {
+    margin-top: 30px;
+    font-size: 32px;
+}
+
+.subtitulo {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+h2 {
+    margin-top: 100px;
+    margin-bottom: 40px;
+    font-size: 26px;
+}
+
+/* ORGANIZAÇÃO DOS CARDS */
+.container {
+    width: 85%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* CARDS DOS TÍTULOS */
+.card {
+    background-color: white;
+    color: black;
+    width: 280px;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.icone {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card .quantidade {
+    font-size: 45px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.card p {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.imagem-taca {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+

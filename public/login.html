@@ -1,27 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Santos FC</title>
- <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/login.css">
 </head>
-<body>
 
-    <header>
-        <div class="logo">SANTOS FC</div>
+<body class="pagina-home">
+
+    <header class="topo">
+        <a href="index.html" class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Santos_logo.svg" alt="Escudo do Santos FC">
+            <span>SANTOS FC</span>
+        </a>
 
         <nav>
             <a href="index.html">Início</a>
             <a href="historia.html">História</a>
+            <a href="titulos.html">Títulos</a>
             <a href="torcida.html">Torcida</a>
-            <a href="login.html">Login</a>
+            <a href="login.html" class="ativo">Login</a>
         </nav>
     </header>
 
     <main>
-<link rel="stylesheet" href="download.png">
-       
 
         <div class="caixa-login">
 
@@ -29,10 +33,10 @@
 
             <form>
                 <label for="ipt_email">Email:</label>
-                <input type="text" id="ipt_email" placeholder="Digite seu e-mail">
+                <input type="email" id="ipt_email" placeholder="Digite seu e-mail" required>
 
                 <label for="ipt_senha">Senha:</label>
-                <input type="password" id="ipt_senha" placeholder="Digite sua senha">
+                <input type="password" id="ipt_senha" placeholder="Digite sua senha" required>
 
                 <button type="button" onclick="logar()">Login</button>
             </form>
@@ -40,10 +44,10 @@
             <div id="div_msg"></div>
             <div id="div_msgCerto"></div>
 
-          <p>
-    Não tem uma conta?
-    <a href="cadastro.html">Cadastre-se</a>
-</p>   
+            <p class="cadastro">
+                Não tem uma conta?
+                <a href="cadastro.html">Cadastre-se</a>
+            </p>
 
         </div>
 
@@ -56,52 +60,71 @@
         function logar() {
 
             // Captura o e-mail e a senha digitados pelo usuário
-            let email = ipt_email.value;
-            let senha = ipt_senha.value;
+            let email = document.getElementById("ipt_email").value;
+            let senha = document.getElementById("ipt_senha").value;
 
             // Bloqueio por tentativas
             if (tentativas < 1) {
-                div_msg.innerHTML = "Bloqueado temporariamente por excesso de tentativas";
-                div_msgCerto.innerHTML = "";
+                document.getElementById("div_msg").innerHTML =
+                    "Bloqueado temporariamente por excesso de tentativas";
+
+                document.getElementById("div_msgCerto").innerHTML = "";
                 return;
             }
 
-            // Pergunta para a API se o e-mail e a senha existem no banco (rota POST /usuarios/autenticar)
+            // Verifica o e-mail e a senha no servidor
             fetch("/usuarios/autenticar", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json"
+                },
                 body: JSON.stringify({
                     emailServer: email,
                     senhaServer: senha
                 })
             })
+
             .then(function (resposta) {
+
                 if (resposta.ok) {
+
                     resposta.json().then(function (json) {
-                        // Guarda os dados do usuário logado para usar na dashboard
+
+                        // Guarda os dados do usuário logado
                         sessionStorage.EMAIL_USUARIO = json.email;
                         sessionStorage.NOME_USUARIO = json.nome;
                         sessionStorage.ID_USUARIO = json.id;
                         sessionStorage.TORCIDA_USUARIO = json.torcida;
 
-                        div_msg.innerHTML = "";
-                        div_msgCerto.innerHTML = "Entrou";
+                        document.getElementById("div_msg").innerHTML = "";
+                        document.getElementById("div_msgCerto").innerHTML = "Entrou";
 
-                        // Vai para a dashboard
-                        setTimeout(function () { window.location.href = "dashboard/dashboard.html"; }, 1000);
+                        // Redireciona para a dashboard
+                        setTimeout(function () {
+                            window.location.href = "dashboard/dashboard.html";
+                        }, 1000);
+
                     });
+
                 } else {
+
                     tentativas--;
-                    div_msgCerto.innerHTML = "";
+
+                    document.getElementById("div_msgCerto").innerHTML = "";
+
                     if (tentativas > 0) {
-                        div_msg.innerHTML = `Login incorreto, tente novamente (Restam ${tentativas} tentativas)`;
+                        document.getElementById("div_msg").innerHTML =
+                            `Login incorreto, tente novamente (Restam ${tentativas} tentativas)`;
                     } else {
-                        div_msg.innerHTML = "Bloqueado temporariamente por excesso de tentativas";
+                        document.getElementById("div_msg").innerHTML =
+                            "Bloqueado temporariamente por excesso de tentativas";
                     }
                 }
             })
+
             .catch(function () {
-                div_msg.innerHTML = "Erro de conexão com o servidor.";
+                document.getElementById("div_msg").innerHTML =
+                    "Erro de conexão com o servidor.";
             });
         }
     </script>

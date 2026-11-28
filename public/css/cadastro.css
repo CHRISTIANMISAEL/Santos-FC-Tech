@@ -1,5 +1,8 @@
-/*CADASTRO CSS*/
+
+/* CADASTRO CSS */
+
 /* RESET */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,43 +10,60 @@
 }
 
 /* CORPO */
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #111;
+    background-color: #080808;
     color: white;
+    font-family: Arial, sans-serif;
 }
 
-/* CABEÇALHO */
-header {
+/* CABEÇALHO IGUAL AO DA PÁGINA HISTÓRIA */
+
+.topo {
+    min-height: 80px;
+    padding: 18px 4%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 40px;
-    background-color: black;
+    gap: 25px;
+    border-bottom: 1px solid #333;
 }
 
 .logo {
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 15px;
     text-decoration: none;
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 42px;
+    height: 48px;
 }
 
 nav {
     display: flex;
-    gap: 30px;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
 nav a {
     color: white;
     text-decoration: none;
+    font-size: 15px;
 }
 
-nav a:hover {
+nav a:hover,
+nav .ativo {
     text-decoration: underline;
+    text-underline-offset: 7px;
 }
 
 /* ÁREA PRINCIPAL */
+
 main {
     display: flex;
     justify-content: center;
@@ -53,6 +73,7 @@ main {
 }
 
 /* CAIXA DE CADASTRO */
+
 .caixa-cadastro {
     width: 420px;
     padding: 35px;
@@ -62,12 +83,14 @@ main {
 }
 
 /* TÍTULO */
+
 h1 {
     text-align: center;
     margin-bottom: 30px;
 }
 
 /* CAMPOS */
+
 label {
     display: block;
     margin-bottom: 8px;
@@ -93,6 +116,7 @@ select {
 }
 
 /* BOTÃO */
+
 button {
     width: 100%;
     padding: 12px;
@@ -111,6 +135,7 @@ button:hover {
 }
 
 /* MENSAGENS */
+
 #div_nomeInvalido,
 #div_emailInvalido,
 #div_senhaDif,
@@ -133,6 +158,7 @@ button:hover {
 }
 
 /* LINK PARA LOGIN */
+
 .login {
     text-align: center;
     margin-top: 20px;
@@ -142,3 +168,4 @@ button:hover {
     color: white;
     font-weight: bold;
 }
+
