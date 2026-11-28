@@ -70,8 +70,51 @@ function torcidas(req, res) {
         });
 }
 
+// NOVO - MURAL: recebe a frase do dashboard.html e manda salvar
+function publicarFrase(req, res) {
+    var texto = req.body.textoServer;
+    var idUsuario = req.body.idUsuarioServer;
+
+    if (texto == undefined) {
+        res.status(400).send("Sua frase está undefined!");
+    } else if (idUsuario == undefined) {
+        res.status(400).send("Seu id está undefined!");
+    } else {
+        texto = texto.trim();
+
+        // regras da frase: de 3 a 120 caracteres
+        if (texto.length < 3 || texto.length > 120) {
+            res.status(400).send("A frase precisa ter de 3 a 120 caracteres!");
+        } else {
+            usuarioModel.publicarFrase(texto, idUsuario)
+                .then(function (resultado) {
+                    res.json(resultado);
+                })
+                .catch(function (erro) {
+                    console.log(erro);
+                    console.log("Erro ao publicar a frase: ", erro.sqlMessage);
+                    res.status(500).json(erro.sqlMessage);
+                });
+        }
+    }
+}
+
+// NOVO - MURAL: devolve as frases mais recentes
+function listarFrases(req, res) {
+    usuarioModel.listarFrases()
+        .then(function (resultado) {
+            res.json(resultado);
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
+
 module.exports = {
     autenticar,
     cadastrar,
-    torcidas
+    torcidas,
+    publicarFrase,
+    listarFrases
 }

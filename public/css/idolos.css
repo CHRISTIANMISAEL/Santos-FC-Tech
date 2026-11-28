@@ -1,0 +1,101 @@
+/* IDOLOS CSS */
+
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+body {
+    background-color: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO - IGUAL AO DAS OUTRAS PÁGINAS */
+.topo {
+    min-height: 80px;
+    padding: 18px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 42px;
+    height: 48px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover,
+nav .ativo {
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+/* CONTEÚDO */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px 100px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 60px;
+}
+
+/* LISTA DE ÍDOLOS (os cards quebram de linha sozinhos) */
+.lista-idolos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* CARD DE CADA ÍDOLO */
+.idolo {
+    width: 340px;
+    background-color: #0f0f0f;
+    border: 1px solid #333;
+}
+
+.idolo img {
+    display: block;
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    object-position: top;
+}
+
+.idolo h2 {
+    padding: 20px;
+    font-size: 22px;
+    text-align: center;
+}

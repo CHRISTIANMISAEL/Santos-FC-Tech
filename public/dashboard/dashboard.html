@@ -18,65 +18,8 @@
     <!-- Plugin que escreve a porcentagem dentro das fatias (vem depois do chart.js) -->
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #0d0d0d;
-            color: white;
-        }
-
-        /* TOPO */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 40px;
-            background-color: black;
-            border-bottom: 1px solid #2a2a2a;
-        }
-        .logo { font-size: 22px; font-weight: bold; }
-        nav { display: flex; gap: 25px; align-items: center; }
-        nav a { color: white; text-decoration: none; }
-        nav a:hover { text-decoration: underline; }
-        .btn-sair {
-            background: #c5a059; color: black; border: none;
-            padding: 8px 18px; border-radius: 5px; font-weight: bold; cursor: pointer;
-        }
-
-        main { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
-
-        h1 { font-size: 30px; margin-bottom: 8px; }
-        .sub { color: #aaa; margin-bottom: 35px; }
-
-        /* CARTÕES DE NÚMEROS */
-        .cards { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 35px; }
-        .card {
-            flex: 1; min-width: 220px;
-            background-color: #141414;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 25px;
-        }
-        .card p { color: #999; font-size: 14px; margin-bottom: 10px; }
-        .card h2 { font-size: 30px; color: #c5a059; }
-
-        /* GRÁFICO E TABELA */
-        .caixa {
-            background-color: #141414;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 35px;
-        }
-        .caixa h3 { margin-bottom: 20px; }
-        .area-grafico { position: relative; height: 320px; }
-
-        table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #2a2a2a; }
-        th { color: #999; font-weight: normal; font-size: 14px; }
-    </style>
+    <!-- O visual da página fica neste arquivo (public/css/dashboards.css) -->
+    <link rel="stylesheet" href="../css/dashboards.css">
 </head>
 
 <body>
@@ -86,6 +29,7 @@
         <nav>
             <a href="../index.html">Início</a>
             <a href="../historia.html">História</a>
+            <a href="idolos.html">Ídolos</a>
             <a href="../titulos.html">Títulos</a>
             <a href="../torcida.html">Torcida</a>
             <button class="btn-sair" onclick="sair()">Sair</button>
@@ -121,15 +65,22 @@
             </div>
         </div>
 
-        <!-- TABELA -->
+        <!-- MURAL DA TORCIDA -->
         <div class="caixa">
-            <h3>Detalhes</h3>
-            <table>
-                <thead>
-                    <tr><th>Torcida</th><th>Torcedores</th><th>Porcentagem</th></tr>
-                </thead>
-                <tbody id="tabela"></tbody>
-            </table>
+            <h3>Mural da torcida</h3>
+            <p class="pergunta">O que o Santos representa para você?</p>
+
+            <input type="text" id="ipt_frase" maxlength="120" placeholder="Escreva sua frase aqui" oninput="contar()">
+
+            <div class="linha-baixo">
+                <span id="span_contador">0/120</span>
+                <button class="btn-publicar" onclick="publicar()">Publicar</button>
+            </div>
+
+            <div id="div_msg"></div>
+
+            <!-- as frases aparecem aqui -->
+            <div id="div_mural"></div>
         </div>
 
     </main>
@@ -146,6 +97,10 @@
             sessionStorage.clear();
             window.location.href = "../index.html";
         }
+
+        // ---------------------------------------------------------
+        // GRÁFICO
+        // ---------------------------------------------------------
 
         // Pede para a API quantos torcedores tem em cada torcida
         fetch("/usuarios/torcidas")
@@ -175,14 +130,6 @@
 
                 kpi_total.innerHTML = soma;
                 kpi_popular.innerHTML = soma > 0 ? nomesTorcidas[maior] : "-";
-
-                // Monta a tabela
-                var linhas = "";
-                for (var k = 0; k < nomesTorcidas.length; k++) {
-                    var porcentagem = soma > 0 ? (totais[k] / soma * 100).toFixed(1) : "0.0";
-                    linhas += "<tr><td>" + nomesTorcidas[k] + "</td><td>" + totais[k] + "</td><td>" + porcentagem + "%</td></tr>";
-                }
-                tabela.innerHTML = linhas;
 
                 // Desenha o gráfico de pizza
                 Chart.defaults.color = "#cccccc";
@@ -226,6 +173,99 @@
             .catch(function () {
                 kpi_popular.innerHTML = "Erro ao carregar";
             });
+
+        // ---------------------------------------------------------
+        // MURAL DA TORCIDA
+        // ---------------------------------------------------------
+
+        // Atualiza o "0/120" enquanto a pessoa digita
+        function contar() {
+            span_contador.innerHTML = ipt_frase.value.length + "/120";
+        }
+
+        // Busca as frases na API e desenha um bloco para cada uma
+        function listarFrases() {
+            fetch("/usuarios/frases")
+                .then(function (resposta) {
+                    return resposta.json();
+                })
+                .then(function (frases) {
+
+                    // limpa o mural antes de desenhar de novo
+                    div_mural.innerHTML = "";
+
+                    if (frases.length == 0) {
+                        div_mural.innerHTML = "<p class='mural-vazio'>Ainda não tem frases. Seja o primeiro a publicar!</p>";
+                        return;
+                    }
+
+                    for (var i = 0; i < frases.length; i++) {
+
+                        var bloco = document.createElement("div");
+                        bloco.className = "frase";
+
+                        var texto = document.createElement("p");
+                        texto.className = "frase-texto";
+                        // textContent mostra o texto como texto puro.
+                        // Assim, se alguém digitar código HTML, ele NÃO é executado.
+                        texto.textContent = "“" + frases[i].texto + "”";
+
+                        var autor = document.createElement("span");
+                        autor.className = "frase-autor";
+                        autor.textContent = frases[i].nome + " - " + frases[i].torcida;
+
+                        bloco.appendChild(texto);
+                        bloco.appendChild(autor);
+                        div_mural.appendChild(bloco);
+                    }
+                })
+                .catch(function () {
+                    div_mural.innerHTML = "<p class='mural-vazio'>Não foi possível carregar o mural.</p>";
+                });
+        }
+
+        // Envia a frase digitada para a API
+        function publicar() {
+            var frase = ipt_frase.value.trim();
+
+            if (frase.length < 3) {
+                div_msg.style.color = "red";
+                div_msg.innerHTML = "Escreva pelo menos 3 caracteres.";
+                return;
+            }
+
+            fetch("/usuarios/frases", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    textoServer: frase,
+                    idUsuarioServer: sessionStorage.ID_USUARIO
+                })
+            })
+                .then(function (resposta) {
+                    if (resposta.ok) {
+                        ipt_frase.value = "";
+                        contar();
+                        div_msg.style.color = "limegreen";
+                        div_msg.innerHTML = "Frase publicada!";
+
+                        // busca o mural de novo para a frase nova aparecer
+                        listarFrases();
+                    } else {
+                        div_msg.style.color = "red";
+                        div_msg.innerHTML = "Não foi possível publicar. Tente de novo.";
+                    }
+                })
+                .catch(function () {
+                    div_msg.style.color = "red";
+                    div_msg.innerHTML = "Erro de conexão com o servidor.";
+                });
+        }
+
+        // Quando a página abre, já mostra o mural
+        listarFrases();
     </script>
 
 </body>

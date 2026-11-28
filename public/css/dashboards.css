@@ -6,7 +6,7 @@ body {
     color: white;
 }
 
-
+/* TOPO */
 header {
     display: flex;
     justify-content: space-between;
@@ -29,7 +29,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
 h1 { font-size: 30px; margin-bottom: 8px; }
 .sub { color: #aaa; margin-bottom: 35px; }
 
-
+/* CARTÕES DE NÚMEROS */
 .cards { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 35px; }
 .card {
     flex: 1; min-width: 220px;
@@ -41,7 +41,7 @@ h1 { font-size: 30px; margin-bottom: 8px; }
 .card p { color: #999; font-size: 14px; margin-bottom: 10px; }
 .card h2 { font-size: 30px; color: #c5a059; }
 
-
+/* CAIXAS (gráfico e mural) */
 .caixa {
     background-color: #141414;
     border: 1px solid #2a2a2a;
@@ -52,6 +52,53 @@ h1 { font-size: 30px; margin-bottom: 8px; }
 .caixa h3 { margin-bottom: 20px; }
 .area-grafico { position: relative; height: 320px; }
 
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #2a2a2a; }
-th { color: #999; font-weight: normal; font-size: 14px; }
+/* MURAL DA TORCIDA */
+.pergunta {
+    color: #cccccc;
+    margin-bottom: 12px;
+}
+
+#ipt_frase {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    background-color: #0d0d0d;
+    color: white;
+    font-size: 16px;
+}
+#ipt_frase:focus {
+    outline: 2px solid #c5a059;
+}
+
+.linha-baixo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+#span_contador { color: #999; font-size: 14px; }
+
+.btn-publicar {
+    background: #c5a059; color: black; border: none;
+    padding: 10px 22px; border-radius: 5px; font-weight: bold; cursor: pointer;
+}
+.btn-publicar:hover { background: #d8b673; }
+
+#div_msg { margin-top: 12px; font-size: 14px; min-height: 18px; }
+
+#div_mural { margin-top: 20px; }
+
+.frase {
+    padding: 16px 0;
+    border-top: 1px solid #2a2a2a;
+}
+.frase-texto {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    overflow-wrap: break-word;
+}
+.frase-autor { color: #c5a059; font-size: 14px; }
+
+.mural-vazio { color: #999; padding-top: 16px; border-top: 1px solid #2a2a2a; }
