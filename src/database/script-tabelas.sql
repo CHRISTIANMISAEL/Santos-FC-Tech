@@ -1,7 +1,7 @@
 CREATE DATABASE santosFC;
 USE santosFC;
 
--- 1) USUARIO
+
 CREATE TABLE usuario (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(45) NOT NULL,
@@ -9,7 +9,7 @@ CREATE TABLE usuario (
     senha VARCHAR(45) NOT NULL
 );
 
--- 2) TIPO_TORCIDA (guarda a torcida escolhida por cada usuário)
+
 CREATE TABLE tipo_torcida (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(30) NOT NULL,
@@ -18,7 +18,6 @@ CREATE TABLE tipo_torcida (
     CHECK (nome IN ('Torcida Jovem', 'Sangue Jovem', 'Força Jovem', 'Camisa 10'))
 );
 
--- 3) FRASE
 CREATE TABLE frase (
     id INT PRIMARY KEY AUTO_INCREMENT,
     texto VARCHAR(120) NOT NULL,
