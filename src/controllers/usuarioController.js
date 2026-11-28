@@ -13,12 +13,8 @@ function autenticar(req, res) {
         usuarioModel.autenticar(email, senha)
             .then(function (resultado) {
                 if (resultado.length == 1) {
-                    res.json({
-                        id: resultado[0].id,
-                        nome: resultado[0].nome,
-                        email: resultado[0].email,
-                        torcida: resultado[0].torcida
-                    });
+                    res.json(resultado[0]);
+
                 } else {
                     res.status(403).send("Email e/ou senha inválido(s)");
                 }

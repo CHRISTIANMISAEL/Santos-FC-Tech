@@ -8,12 +8,7 @@ body {
     font-family: Arial, sans-serif;
     background-color: black;
 }
-#pagina-home {
-   background-image: url("../imagens/fundo 3.png");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
+
 
 /* CABEÇALHO */
 header {
@@ -68,9 +63,6 @@ nav a:hover {
     text-decoration: underline;
 }
 
-.texto {
-    font-size: 30px;
-}
 
 /* IMAGEM DE FUNDO */
 .inicio {
@@ -180,7 +172,7 @@ nav a:hover {
 
 /* socio */
 /* ===================================================
-   ESTILOS DA SEÇÃO SÓCIO REI (HOME)
+   ESTILOS DA SEÇÃO SÓCIO REI (HOME
    =================================================== */
 
 .socio-section {

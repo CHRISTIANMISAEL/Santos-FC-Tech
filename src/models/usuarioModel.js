@@ -9,7 +9,6 @@ function autenticar(email, senha) {
         JOIN tipo_torcida t ON t.fkUsuario = u.id
         WHERE u.email = ? AND u.senha = ?;
     `;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql, [email, senha]);
 }
 
